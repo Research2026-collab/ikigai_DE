@@ -241,6 +241,7 @@ button.btn-small { padding: 4px 10px; font-size: 12px; }
   <div class="actions">
     <button class="btn-primary" onclick="downloadText()">Reflexionen als Text herunterladen</button>
     <button onclick="downloadImage()">Karte als Bild speichern</button>
+    <button onclick="downloadTemplate()">Leere Vorlage als PDF</button>
     <button onclick="window.print()">Drucken</button>
     <button onclick="resetAll()">Zurücksetzen</button>
   </div>
@@ -484,5 +485,12 @@ function gcEvent(path, title) {
 }
 </script>
 <script data-goatcounter="https://elisabethenglishresearch206.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+function downloadTemplate() {
+  if (typeof gcEvent === 'function') gcEvent('download/uebung-30-vorlage-pdf', 'Leere Vorlage PDF Übung 30');
+  var a = document.createElement('a'); a.href = 'Uebung30_Netzwerkkarte_Vorlage.pdf'; a.download = 'Uebung30_Netzwerkkarte_Vorlage.pdf';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+</script>
 </body>
 </html>
