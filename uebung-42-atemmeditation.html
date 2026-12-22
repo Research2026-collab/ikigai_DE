@@ -129,7 +129,12 @@ textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px 
 .audio-section h2{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:19px;font-weight:700;color:var(--ink);margin-bottom:6px}
 .audio-section p{font-size:13.5px;color:var(--text-muted);max-width:620px;margin:0 auto 14px;line-height:1.65}
 .audio-section audio{width:100%;max-width:560px}
-@media print{.audio-section{display:none}}
+.text-section{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:28px}
+.text-section summary{cursor:pointer;padding:18px 24px;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:17px;font-weight:700;color:var(--ink);list-style-position:inside}
+.text-section summary:hover{color:var(--red-dark)}
+.text-section .med-fulltext{padding:0 28px 22px;max-width:680px;margin:0 auto}
+.text-section .med-fulltext p{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:15.5px;line-height:1.85;color:var(--ink);margin-bottom:14px}
+@media print{.audio-section{display:none}.text-section{border:none}.text-section summary{padding:0 0 10px}}
 </style>
 </head>
 <body>
@@ -154,6 +159,17 @@ textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px 
       Ihr Browser kann diese Audiodatei nicht abspielen. <a href="Atemmeditation.m4a">Aufnahme herunterladen</a>
     </audio>
   </div>
+
+  <details class="text-section" id="medTextFull">
+    <summary>Meditationstext zum Nachlesen</summary>
+    <div class="med-fulltext">
+      <p>Halten Sie mit Ihren Füßen Kontakt zum Boden und entspannen Sie Ihren Körper, Ihre Hände, Arme und Schultern. Treten Sie in eine entspannte Atmosphäre ein und richten Sie Ihre Aufmerksamkeit auf Ihre Atmung und auf Ihr inneres Wohlbefinden. Spüren Sie Ihren Atem. Nehmen Sie wahr, wie der Atem einströmt. Und wie er wieder ausströmt. Seien Sie ganz im Hier und Jetzt, nehmen Sie das Leben durch Ihren Atem wahr. Der Atem kommt. Der Atem geht.</p>
+      <p>Spüren Sie Ihren Körper, und wie der Atem Ihren Brustraum hebt und senkt. Wie sich Ihr Bauch mit dem Atem sanft bewegt. Verharren Sie mit der Aufmerksamkeit auf Ihrem Atem. Mit jedem Einatmen entsteht Raum. Mit jedem Ausatmen entsteht ein Nachlassen. Vielleicht bemerken Sie, dass Ihr Atem seinen eigenen Rhythmus findet. Gedanken können auftauchen. Erinnerungen. Planungen. Nehmen Sie wahr, dass sie da sind. Und lassen Sie sie weiterziehen. Ihre Aufmerksamkeit darf immer wieder zum Atem zurückkehren.</p>
+      <p>Lenken Sie Ihre Wahrnehmung nun behutsam weiter in tiefere Schichten Ihres Körpers. Spüren Sie den Kontakt Ihrer Füße zum Boden. Die Auflageflächen Ihres Körpers. Das Gewicht, das getragen wird. Nehmen Sie wahr, dass Sie in diesem Moment ganz in sich selber ruhen können. Dass dieser Moment vollständig und heilsam ist.</p>
+      <p>Vielleicht entsteht in dieser Ruhe ein feines Gespür für das, was sich für Sie stimmig anfühlt. Nicht als Gedanke, eher als eine leise Empfindung. Ein Gefühl von Passung. Von Übereinstimmung. Von einem inneren „So ist es gerade gut“. Ikigai kann sich in genau solchen Momenten andeuten oder gar zeigen. In der Art, wie Sie atmen, spüren Sie Ikigai. In der Art, wie Sie anwesend sind, erleben Sie Ikigai. In der Verbindung zu sich selbst und zu dem, was gerade ist, erfahren Sie Ihr Ikigai. Es braucht keine großen Antworten, Ikigai kann etwas ganz Kleines sein. Es genügt, diesen Moment wahrzunehmen, Ikigai ist immer dabei. Bleiben Sie noch einige Atemzüge bei dieser Erfahrung Ihres Ikigais. Vielleicht nehmen Sie wahr, dass Ihr Atem Sie trägt, dass Ihr Körper Sie umfasst. Und dass Bedeutung und Sinnhaftigkeit auch in einfachen Momenten entstehen und erlebt, erfahren werden kann.</p>
+      <p>Wenn Sie soweit sind, vertiefen Sie langsam Ihren Atem. Beginnen Sie, kleine Bewegungen zuzulassen, vielleicht in den Händen, vielleicht in den Schultern. Seien Sie sich bewusst, dass Ikigai immer bei Ihnen ist, auch in Ihrem Alltag. Spüren Sie noch einmal in sich hinein und nehmen Sie Ihr Ikigai deutlich wahr. Öffnen Sie dann in Ihrem eigenen Tempo Ihre Augen, wenn Sie soweit sind, und seien Sie sich bewusst, dass Ihr Ikigai immer da ist, auch wenn Sie es nicht immer bewusst spüren. Dann können Sie an diesen Ort zurückkehren, an dem Sie Ihr Ikigai wieder bewusst aufsuchen, um es mit in den Alltag zu nehmen. Nehmen Sie sich einen kurzen Moment, halten Sie inne, und beginnen Sie dann Ihren Alltag neu.</p>
+    </div>
+  </details>
 
   <div class="med-section">
     <div class="breath-wrap">
@@ -487,6 +503,10 @@ function gcEvent(path, title) {
   var a=document.getElementById('medAudio'); var counted=false;
   if(a) a.addEventListener('play',function(){ if(!counted){ counted=true; gcEvent('audio/uebung-42-atemmeditation','Audio Atemmeditation Übung 42'); } });
 })();
+</script>
+<script>
+window.addEventListener('beforeprint',function(){var d=document.getElementById('medTextFull');if(d)d.open=true;});
+(function(){var d=document.getElementById('medTextFull');var c=false;if(d)d.addEventListener('toggle',function(){if(d.open&&!c){c=true;gcEvent('text/uebung-42-atemmeditation','Meditationstext Übung 42');}});})();
 </script>
 <script data-goatcounter="https://elisabethenglishresearch206.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
